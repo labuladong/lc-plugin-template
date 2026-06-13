@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "name": "Debug current Swift file",
+      "program": "${workspaceFolder}/build/current",
+      "windows": {
+        "program": "${workspaceFolder}/build/current.exe"
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "swift: build current file (debug)"
+    }
+  ]
+}
