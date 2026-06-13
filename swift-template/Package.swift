@@ -33,7 +33,14 @@ func problemTargets() -> [Target] {
     let swiftFiles = entries.filter { $0.hasSuffix(".swift") }.sorted()
     for file in swiftFiles {
       let base = (file as NSString).deletingPathExtension
-      let safe = base.replacingOccurrences(of: "-", with: "_")
+      // Replace both "-" and "." with "_". File names like "2.add-two-numbers"
+      // would otherwise yield a target name containing a dot
+      // (e.g. cn_2.add_two_numbers), which breaks `swift run` on Windows: the
+      // dot is mistaken for a file extension, so the ".exe" suffix is not
+      // appended and the executable cannot be found.
+      let safe = base
+        .replacingOccurrences(of: "-", with: "_")
+        .replacingOccurrences(of: ".", with: "_")
       let targetName = "\(sub)_\(safe)"
       // Exclude the other files in the same directory to avoid "unhandled file"
       // warnings; each target compiles only its own single file.
