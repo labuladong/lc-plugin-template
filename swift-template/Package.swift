@@ -17,12 +17,12 @@ import PackageDescription
 
 let editorRoot = "leetcode/editor"
 let fileManager = FileManager.default
-let sharedDependencies: [Target.Dependency] = [
-  "Common",
+let swiftPackages: [Target.Dependency] = [
   .product(name: "Algorithms", package: "swift-algorithms"),
   .product(name: "Collections", package: "swift-collections"),
   .product(name: "Numerics", package: "swift-numerics"),
 ]
+let sharedDependencies: [Target.Dependency] = ["Common"] + swiftPackages
 func problemTargets() -> [Target] {
   var targets: [Target] = []
   for sub in ["cn", "en"] {
@@ -38,7 +38,8 @@ func problemTargets() -> [Target] {
       // (e.g. cn_2.add_two_numbers), which breaks `swift run` on Windows: the
       // dot is mistaken for a file extension, so the ".exe" suffix is not
       // appended and the executable cannot be found.
-      let safe = base
+      let safe =
+        base
         .replacingOccurrences(of: "-", with: "_")
         .replacingOccurrences(of: ".", with: "_")
       let targetName = "\(sub)_\(safe)"
@@ -66,6 +67,10 @@ let package = Package(
     .package(url: "https://github.com/apple/swift-numerics.git", from: "1.0.0"),
   ],
   targets: [
-    .target(name: "Common", path: "\(editorRoot)/common")
+    .target(
+      name: "Common",
+      dependencies: swiftPackages,
+      path: "\(editorRoot)/common"
+    )
   ] + problemTargets()
 )
