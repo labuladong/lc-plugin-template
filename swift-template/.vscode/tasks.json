@@ -1,0 +1,56 @@
+{
+    // 这些任务把「当前打开的解题文件」映射到 Package.swift 自动生成的可执行 target
+    // （target 名 = 所在目录名_文件名，连字符和点号都转下划线，
+    //   如 2.add-two-numbers.swift -> cn_2_add_two_numbers），
+    // 然后用 SwiftPM 构建/运行，因此可以使用 swift-algorithms / swift-collections /
+    // swift-numerics 等依赖。新增题目无需改动这里。
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // 供 F5 调试使用：以当前文件对应的 target 进行带调试信息的构建。
+            // Windows 需要 CodeView + PDB，lldb 才能命中断点；构建产物复制到 build/current.* 供 launch.json 使用。
+            "label": "swift: build current file (debug)",
+            "type": "shell",
+            "windows": {
+                "command": "$sub = Split-Path '${relativeFileDirname}' -Leaf; $base = '${fileBasenameNoExtension}' -replace '-', '_' -replace '\\.', '_'; $t = $sub + '_' + $base; swift build -Xswiftc -debug-info-format=codeview -Xlinker -debug --product $t; if ($LASTEXITCODE -eq 0) { New-Item -ItemType Directory -Force '${workspaceFolder}/build' | Out-Null; Copy-Item \".build/debug/$t.exe\" '${workspaceFolder}/build/current.exe' -Force; if (Test-Path \".build/debug/$t.pdb\") { Copy-Item \".build/debug/$t.pdb\" '${workspaceFolder}/build/current.pdb' -Force } }"
+            },
+            "linux": {
+                "command": "sub=$(basename '${relativeFileDirname}'); base=$(echo '${fileBasenameNoExtension}' | tr '-' '_' | tr '.' '_'); t=\"$sub\"_\"$base\"; swift build --product \"$t\" && mkdir -p '${workspaceFolder}/build' && cp \".build/debug/$t\" '${workspaceFolder}/build/current'"
+            },
+            "osx": {
+                "command": "sub=$(basename '${relativeFileDirname}'); base=$(echo '${fileBasenameNoExtension}' | tr '-' '_' | tr '.' '_'); t=\"$sub\"_\"$base\"; swift build --product \"$t\" && mkdir -p '${workspaceFolder}/build' && cp \".build/debug/$t\" '${workspaceFolder}/build/current'"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "clear": true,
+                "panel": "shared"
+            }
+        },
+        {
+            // 快速运行：直接 swift run 当前文件对应的 target（编译并执行，不进入调试器）。
+            "label": "swift: run current file",
+            "type": "shell",
+            "windows": {
+                "command": "$sub = Split-Path '${relativeFileDirname}' -Leaf; $base = '${fileBasenameNoExtension}' -replace '-', '_' -replace '\\.', '_'; swift run ($sub + '_' + $base)"
+            },
+            "linux": {
+                "command": "sub=$(basename '${relativeFileDirname}'); base=$(echo '${fileBasenameNoExtension}' | tr '-' '_' | tr '.' '_'); swift run \"$sub\"_\"$base\""
+            },
+            "osx": {
+                "command": "sub=$(basename '${relativeFileDirname}'); base=$(echo '${fileBasenameNoExtension}' | tr '-' '_' | tr '.' '_'); swift run \"$sub\"_\"$base\""
+            },
+            "group": "test",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "shared"
+            }
+        }
+    ]
+}

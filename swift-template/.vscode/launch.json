@@ -1,0 +1,77 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Debug current Swift file",
+      "program": "${workspaceFolder:swift-template}/build/current",
+      "windows": {
+        "program": "${workspaceFolder:swift-template}/build/current.exe"
+      },
+      "preLaunchTask": "swift: build current file (debug)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Debug en_add_two_numbers",
+      "target": "en_add_two_numbers",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug en_add_two_numbers"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Release en_add_two_numbers",
+      "target": "en_add_two_numbers",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release en_add_two_numbers"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Debug cn_merge_two_sorted_lists",
+      "target": "cn_merge_two_sorted_lists",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug cn_merge_two_sorted_lists"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Release cn_merge_two_sorted_lists",
+      "target": "cn_merge_two_sorted_lists",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release cn_merge_two_sorted_lists"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Debug cn_binary_tree_preorder_traversal",
+      "target": "cn_binary_tree_preorder_traversal",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug cn_binary_tree_preorder_traversal"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:swift-template}",
+      "name": "Release cn_binary_tree_preorder_traversal",
+      "target": "cn_binary_tree_preorder_traversal",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release cn_binary_tree_preorder_traversal"
+    }
+  ]
+}

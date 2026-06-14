@@ -1,0 +1,35 @@
+### Swift ###
+.build/
+build/
+*.o
+*.swiftmodule
+*.swiftdoc
+*.swiftsourceinfo
+.swiftpm/
+Package.resolved
+DerivedData/
+
+### Xcode ###
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+!.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+### Mac OS ###
+.DS_Store
+
+### LeetCode Plugin ###
+.lcpr_data
+*.md
+*.json
