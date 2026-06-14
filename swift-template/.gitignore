@@ -23,6 +23,8 @@ xcuserdata/
 ### VS Code ###
 !.vscode/
 .vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
 
 ### Mac OS ###
 .DS_Store
@@ -31,7 +33,3 @@ xcuserdata/
 .lcpr_data
 *.md
 *.json
-
-!.vscode/launch.json
-!.vscode/tasks.json
-!.vscode/settings.json
